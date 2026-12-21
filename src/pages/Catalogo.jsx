@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 
 import {
@@ -294,7 +295,7 @@ function Catalogo() {
             </div>
           )}
 
-        {/* Tarjetas de libros */}
+        {/* Tarjetas de libros con navegación al detalle */}
         {!cargando &&
           !resultado.error &&
           librosFiltrados.length > 0 && (
@@ -303,63 +304,73 @@ function Catalogo() {
               className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
               {librosFiltrados.map((libro) => (
-                <article
+                <Link
                   key={libro.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#173A34]/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  to={`/libros/${libro.id}`}
+                  aria-label={`Ver detalle de ${libro.titulo}`}
+                  className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B88942]"
                 >
-                  <div className="flex min-h-36 items-center justify-between bg-[#173A34] p-6 text-white">
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-                      {libro.genero}
-                    </span>
+                  <article
+                    className="flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#173A34]/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <div className="flex min-h-36 items-center justify-between bg-[#173A34] p-6 text-white">
+                      <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+                        {libro.genero}
+                      </span>
 
-                    <span
-                      aria-hidden="true"
-                      className="text-5xl"
-                    >
-                      📚
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-extrabold text-[#173A34]">
-                      {libro.titulo}
-                    </h3>
-
-                    <p className="mt-2 text-slate-600">
-                      {libro.autor}
-                    </p>
-
-                    <p className="mt-3 text-xs text-slate-500">
-                      ISBN: {libro.isbn}
-                    </p>
-
-                    <div className="mt-6 grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-[#F7F1E6] p-3">
-                        <p className="text-xs text-slate-500">
-                          Disponibles
-                        </p>
-
-                        <p className="mt-1 text-2xl font-extrabold text-[#173A34]">
-                          {libro.copiasDisponibles}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl bg-[#F7F1E6] p-3">
-                        <p className="text-xs text-slate-500">
-                          Prestadas
-                        </p>
-
-                        <p className="mt-1 text-2xl font-extrabold text-[#B88942]">
-                          {libro.copiasPrestadas}
-                        </p>
-                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="text-5xl"
+                      >
+                        📚
+                      </span>
                     </div>
 
-                    <p className="mt-5 text-sm text-slate-500">
-                      Total de ejemplares: {libro.copiasTotales}
-                    </p>
-                  </div>
-                </article>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="text-xl font-extrabold text-[#173A34]">
+                        {libro.titulo}
+                      </h3>
+
+                      <p className="mt-2 text-slate-600">
+                        {libro.autor}
+                      </p>
+
+                      <p className="mt-3 text-xs text-slate-500">
+                        ISBN: {libro.isbn}
+                      </p>
+
+                      <div className="mt-6 grid grid-cols-2 gap-3">
+                        <div className="rounded-xl bg-[#F7F1E6] p-3">
+                          <p className="text-xs text-slate-500">
+                            Disponibles
+                          </p>
+
+                          <p className="mt-1 text-2xl font-extrabold text-[#173A34]">
+                            {libro.copiasDisponibles}
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl bg-[#F7F1E6] p-3">
+                          <p className="text-xs text-slate-500">
+                            Prestadas
+                          </p>
+
+                          <p className="mt-1 text-2xl font-extrabold text-[#B88942]">
+                            {libro.copiasPrestadas}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="mt-5 text-sm text-slate-500">
+                        Total de ejemplares: {libro.copiasTotales}
+                      </p>
+
+                      <p className="mt-4 text-sm font-bold text-[#B88942]">
+                        Ver detalle del libro →
+                      </p>
+                    </div>
+                  </article>
+                </Link>
               ))}
             </section>
           )}
